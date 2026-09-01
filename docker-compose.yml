@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  legalia-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - CORS_ORIGINS=http://localhost:3000,http://localhost:8080
+    env_file:
+      - ./backend/.env
+    restart: unless-stopped
+    networks:
+      - legalia-net
+
+  legalia-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8080
+    restart: unless-stopped
+    depends_on:
+      - legalia-backend
+    networks:
+      - legalia-net
+
+networks:
+  legalia-net:
+    driver: bridge
