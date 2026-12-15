@@ -2,7 +2,7 @@
 
 [![AliceLabs](https://img.shields.io/badge/AliceLabs-LegalTech-blue.svg)](https://alicelabs.site)
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688.svg)](https://fastapi.tiangolo.com)
-[![Next.js](https://img.shields.io/badge/Frontend-Next.js%2014-black.svg)](https://nextjs.org)
+[![Next.js](https://img.shields.io/badge/Frontend-Next.js%2016-black.svg)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB.svg)](https://www.python.org)
 [![License](https://img.shields.io/badge/License-Proprietary-red.svg)](LICENSE)
@@ -13,11 +13,19 @@ Combina modelos LLM de frontera (Anthropic Claude 3.5 Sonnet / Haiku y Google Ge
 
 ---
 
+## Evalúa el flujo con un expediente ficticio
+
+1. Usa hechos inventados y prepara un borrador de escrito; no cargues cédulas, expedientes reservados ni datos de clientes para probar la aplicación.
+2. Revisa cada cita y plazo contra la fuente oficial vigente. Identifica qué afirmaciones del borrador necesitan respaldo, en vez de aceptar las conclusiones del modelo.
+3. Antes de usar el resultado en un caso real, haz que lo revise un profesional. El sistema no sustituye asesoría jurídica ni presenta escritos ante un tribunal.
+
+Este repositorio separa la [API FastAPI](backend/main.py) de la [interfaz Next.js](frontend/package.json). Para reproducirlo, consulta la configuración y las dependencias fijadas en cada subproyecto; las integraciones externas requieren credenciales propias. Una revisión del código no confirma disponibilidad de un despliegue.
+
 ## 🏛️ Arquitectura del Sistema
 
 ```mermaid
 graph TD
-    User([Abogado / Firma Jurídica]) --> Frontend[Frontend Next.js 14 / PWA]
+    User([Abogado / Firma Jurídica]) --> Frontend[Frontend Next.js 16 / PWA]
     Frontend --> API[API Gateway FastAPI]
     
     subgraph "LegalIA Engine"
